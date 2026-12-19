@@ -48,6 +48,9 @@ h1{font-size:30px;margin:0;letter-spacing:-.2px}
 .desc{color:var(--muted);font-size:15px;margin-top:3px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
 .chip{display:inline-block;padding:3px 11px;border-radius:20px;font-size:13.5px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.chip.lang{display:inline-flex;align-items:center;gap:6px}
+.chip.lang img{width:16px;height:16px}
+.chip.lang i{font-size:16px}
 .chip.ok{background:var(--okbg);color:var(--ok)}
 .code{margin-left:auto;font-size:14.5px;color:var(--accent);display:flex;align-items:center;gap:3px}
 .code:hover{text-decoration:underline}
@@ -118,6 +121,10 @@ const groups=[
   ["sucre-flavours","Sucré Flavours","Страница вкусов",0,P+"sucre-flavours/","HTML","candy",3],
   ["GTAVRadio","GTA V Radio","Веб-радио в стиле GTA V",0,P+"GTAVRadio/","JS","radio",4]]}
 ];
+const DV="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/";
+const LANG={Python:DV+"python/python-original.svg",JS:DV+"javascript/javascript-original.svg",TypeScript:DV+"typescript/typescript-original.svg",HTML:DV+"html5/html5-original.svg",Go:DV+"go/go-plain.svg",Shell:DV+"bash/bash-original.svg",iOS:DV+"apple/apple-original.svg"};
+const LANGI={Web:"world","Архив":"archive"};
+const langChip=t=>`<span class="chip lang">${LANG[t]?`<img src="${LANG[t]}" alt="" loading="lazy">`:`<i class="ti ti-${LANGI[t]||"code"}"></i>`}${esc(t)}</span>`;
 const all=groups.flatMap(g=>g.items.map(i=>({r:i[0],t:i[1],d:i[2],pv:i[3],live:i[4],tag:i[5],ic:i[6],c:i[7],g:g.id})));
 const views=[{id:"all",name:"Все",icon:"layout-grid"},{id:"live",name:"Онлайн",icon:"player-play"},...groups.map(g=>({id:g.id,name:g.name,icon:g.icon}))];
 let view="all",q="";
@@ -126,7 +133,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const cnt=id=>all.filter(p=>id==="all"||(id==="live"?p.live:p.g===id)).length;
 function card(p){
  const href=p.live||U+p.r;
- return `<a class="card" href="${href}" target="_blank" rel="noopener"><span class="ic t${p.c}"><i class="ti ti-${p.ic}"></i></span><div class="body"><div class="name">${esc(p.t)}${p.pv?'<i class="ti ti-lock lock" title="Приватный репозиторий"></i>':''}</div><div class="desc">${esc(p.d)}</div><div class="chips">${p.live?'<span class="chip ok">онлайн</span>':''}<span class="chip">${esc(p.tag)}</span>${p.live?`<span class="code" data-src="${U+p.r}"><i class="ti ti-brand-github"></i>код</span>`:'<span class="code"><i class="ti ti-brand-github"></i>репозиторий</span>'}</div></div></a>`;
+ return `<a class="card" href="${href}" target="_blank" rel="noopener"><span class="ic t${p.c}"><i class="ti ti-${p.ic}"></i></span><div class="body"><div class="name">${esc(p.t)}${p.pv?'<i class="ti ti-lock lock" title="Приватный репозиторий"></i>':''}</div><div class="desc">${esc(p.d)}</div><div class="chips">${p.live?'<span class="chip ok">онлайн</span>':''}${langChip(p.tag)}${p.live?`<span class="code" data-src="${U+p.r}"><i class="ti ti-brand-github"></i>код</span>`:'<span class="code"><i class="ti ti-brand-github"></i>репозиторий</span>'}</div></div></a>`;
 }
 function render(){
  const f=q.trim().toLowerCase();
