@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Мои проекты</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#16181d;--muted:#6a7080;--line:#e3e6ec;--accent:#3b6cf6;--chip:#eef1f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--text:#eef0f4;--muted:#8d94a5;--line:#262a33;--accent:#6c93ff;--chip:#222632}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:1.6rem;margin:8px 0 14px}
+.search{position:sticky;top:0;z-index:5;padding:8px 0;background:var(--bg)}
+.search input{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);outline:none}
+.search input:focus{border-color:var(--accent)}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card:active{transform:scale(.98)}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.name{font-weight:600;font-size:1.05rem;word-break:break-word}
+.desc{color:var(--muted);font-size:.9rem;margin-top:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.live{background:var(--accent);color:#fff}
+.src{font-size:.8rem;color:var(--accent);text-decoration:none;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;margin-top:30px;display:none}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:36px}
+@media(max-width:520px){h1{font-size:1.4rem}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Мои проекты</h1>
+<div class="search"><input id="q" type="search" placeholder="Поиск проекта…" autocomplete="off"></div>
+<div id="list"></div>
+<div class="empty" id="empty">Ничего не найдено</div>
+<footer>github.com/mrantonyara · 🔒 — приватный репозиторий (откроется после входа в GitHub)</footer>
+</div>
+<script>
+const U="https://github.com/mrantonyara/", P="https://mrantonyara.github.io/";
+// [repo, title, description, private, live-url, tag]
+const groups=[
+["Кофе и SamBarista",[
+ ["SamBarista-Stat","SamBarista Stat","Статистика продаж и аналитика",1,"","Web"],
+ ["SamBarista-Telegram-Tracker-Bot","Tracker Bot","Telegram-бот: трекинг продаж и обслуживания",1,"","Python"],
+ ["SamBarista-EphorSalesParser","Ephor Sales Parser","Парсер отчётов по продажам",1,"","Python"],
+ ["SamBarista_report","SamBarista Report","Отчёт по продажам",0,P+"SamBarista_report/","HTML"],
+ ["Sales_Dashboard","Sales Dashboard","Дашборд продаж",0,P+"Sales_Dashboard/","HTML"],
+ ["iOSWidgetUniversam","iOS Widget Универсам","Виджет продаж для iOS",0,"","iOS"],
+ ["Evgen-iOS-Widget","Evgen iOS Widget","Виджет продаж для iOS",1,"","iOS"],
+ ["kesclinic","KES Clinic Widget","Виджет продаж для iOS",0,"","iOS"],
+ ["SamBarista_TrackerBot","Tracker Bot (старый)","Первая версия трекера, устарела",1,"","Архив"]]],
+["Финансы и бизнес",[
+ ["fincontrol","FinControl","Учёт финансов",1,"","Python"],
+ ["NotifyAlert","Notify","Полноэкранные уведомления для сотрудников",1,"","Python"],
+ ["Kassa24-Balance","Kassa24 Balance","Бот: баланс Kassa24",1,"","Python"],
+ ["Kassa24-ErrorPayments","Kassa24 Error Payments","Бот: обработка ошибочных платежей",1,"","Python"],
+ ["JQ-Fit-ERP","Jana Qala Fitness ERP","ERP для фитнес-клуба",1,"","TypeScript"],
+ ["fixtime","FixTime","Запись клиентов и учёт финансов",1,"","TypeScript"],
+ ["ProfitCalc","ProfitCalc","Калькулятор выгоды при покупке",0,P+"ProfitCalc/","JS"],
+ ["vitstroybot","VitStroyBot","Telegram-бот: документы и сметы",1,"","Python"]]],
+["Боты и автоматизация",[
+ ["alexdem-lead-telegram-bot","Lead Bot","Telegram-бот для сбора лидов",1,"","Python"],
+ ["CarYTLibrary","CarYT Library","Загрузчик видео для магнитолы",1,"","Python"],
+ ["OneClickDoor","OneClickDoor","Открытие двери одним нажатием",1,"","Go"],
+ ["synology","Synology","Android в Docker на Synology",1,"","Shell"],
+ ["mybots","mybots","Проекты без своего репозитория",1,"","Python"]]],
+["Сайты и игры",[
+ ["sucreconfectionery","Sucré Confectionery","Сайт кондитерской",0,P+"sucreconfectionery/","HTML"],
+ ["sucre-flavours","Sucré Flavours","Страница вкусов",0,P+"sucre-flavours/","HTML"],
+ ["GTAVRadio","GTA V Radio","Веб-радио в стиле GTA V",0,P+"GTAVRadio/","JS"]]]
+];
+const list=document.getElementById("list"),empty=document.getElementById("empty");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(f=""){
+ f=f.trim().toLowerCase();let n=0,h="";
+ for(const[g,items]of groups){
+  const m=items.filter(i=>(i[0]+i[1]+i[2]+i[5]).toLowerCase().includes(f));
+  if(!m.length)continue;n+=m.length;
+  h+=`<h2>${esc(g)}</h2><div class="grid">`+m.map(([r,t,d,pv,live,tag])=>{
+   const href=live||U+r;
+   return `<a class="card" href="${href}" target="_blank" rel="noopener"><div class="top"><span class="name">${pv?"🔒 ":""}${esc(t)}</span>${live?`<span class="src" data-src="${U+r}">код ↗</span>`:""}</div><div class="desc">${esc(d)}</div><div class="tags">${live?'<span class="tag live">открыть</span>':""}<span class="tag">${esc(tag)}</span></div></a>`}).join("")+`</div>`;
+ }
+ list.innerHTML=h;empty.style.display=n?"none":"block";
+}
+list.addEventListener("click",e=>{const s=e.target.closest("[data-src]");if(s){e.preventDefault();window.open(s.dataset.src,"_blank","noopener")}});
+document.getElementById("q").addEventListener("input",e=>render(e.target.value));
+render();
+</script>
+</body>
+</html>
