@@ -43,6 +43,8 @@ h1{font-size:30px;margin:0;letter-spacing:-.2px}
 .ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:32px;flex:0 0 auto}
 .ic.img{background:#fff;border:1px solid var(--line);padding:6px}
 .ic.img img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.ic.img.full{padding:0;border:0;overflow:hidden}
+.ic.img.full img{border-radius:0;object-fit:cover}
 .t0{background:#e9f0ff;color:#2f6fed}.t1{background:#e7f6ee;color:#18804a}.t2{background:#fff6dd;color:#865c00}.t3{background:#fdecec;color:#c9302c}.t4{background:#f0eafd;color:#6a45d1}
 .body{min-width:0;flex:1}
 .name{font-weight:650;font-size:19px;display:flex;align-items:center;gap:6px;word-break:break-word}
@@ -127,6 +129,7 @@ const LANG={Python:DV+"python/python-original.svg",JS:DV+"javascript/javascript-
 const LANGI={Web:"world","Архив":"archive"};
 const langChip=t=>`<span class="chip lang">${LANG[t]?`<img src="${LANG[t]}" alt="" loading="lazy">`:`<i class="ti ti-${LANGI[t]||"code"}"></i>`}${esc(t)}</span>`;
 const ICONS={"CarYTLibrary":"icons/CarYTLibrary.png","JQ-Fit-ERP":"icons/JQ-Fit-ERP.png","Kassa24-ErrorPayments":"icons/Kassa24-ErrorPayments.png","NotifyAlert":"icons/NotifyAlert.png","OneClickDoor":"icons/OneClickDoor.png","ProfitCalc":"icons/ProfitCalc.png","SamBarista-Stat":"icons/SamBarista-Stat.png","alexdem-lead-telegram-bot":"icons/alexdem-lead-telegram-bot.png","fincontrol":"icons/fincontrol.svg","fixtime":"icons/fixtime.png","iOSWidgetUniversam":"icons/iOSWidgetUniversam.png","sucre-flavours":"icons/sucre-flavours.svg"};
+const FULL=new Set(["CarYTLibrary","NotifyAlert","OneClickDoor","ProfitCalc","SamBarista-Stat","alexdem-lead-telegram-bot"]);
 const all=groups.flatMap(g=>g.items.map(i=>({r:i[0],t:i[1],d:i[2],pv:i[3],live:i[4],tag:i[5],ic:i[6],c:i[7],g:g.id})));
 const views=[{id:"all",name:"Все",icon:"layout-grid"},{id:"live",name:"Онлайн",icon:"player-play"},...groups.map(g=>({id:g.id,name:g.name,icon:g.icon}))];
 let view="all",q="";
@@ -135,7 +138,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const cnt=id=>all.filter(p=>id==="all"||(id==="live"?p.live:p.g===id)).length;
 function card(p){
  const href=p.live||U+p.r;
- return `<a class="card" href="${href}" target="_blank" rel="noopener">${ICONS[p.r]?`<span class="ic img"><img src="${ICONS[p.r]}" alt=""></span>`:`<span class="ic t${p.c}"><i class="ti ti-${p.ic}"></i></span>`}<div class="body"><div class="name">${esc(p.t)}${p.pv?'<i class="ti ti-lock lock" title="Приватный репозиторий"></i>':''}</div><div class="desc">${esc(p.d)}</div><div class="chips">${p.live?'<span class="chip ok">онлайн</span>':''}${langChip(p.tag)}${p.live?`<span class="code" data-src="${U+p.r}"><i class="ti ti-brand-github"></i>код</span>`:'<span class="code"><i class="ti ti-brand-github"></i>репозиторий</span>'}</div></div></a>`;
+ return `<a class="card" href="${href}" target="_blank" rel="noopener">${ICONS[p.r]?`<span class="ic img${FULL.has(p.r)?" full":""}"><img src="${ICONS[p.r]}" alt=""></span>`:`<span class="ic t${p.c}"><i class="ti ti-${p.ic}"></i></span>`}<div class="body"><div class="name">${esc(p.t)}${p.pv?'<i class="ti ti-lock lock" title="Приватный репозиторий"></i>':''}</div><div class="desc">${esc(p.d)}</div><div class="chips">${p.live?'<span class="chip ok">онлайн</span>':''}${langChip(p.tag)}${p.live?`<span class="code" data-src="${U+p.r}"><i class="ti ti-brand-github"></i>код</span>`:'<span class="code"><i class="ti ti-brand-github"></i>репозиторий</span>'}</div></div></a>`;
 }
 function render(){
  const f=q.trim().toLowerCase();
