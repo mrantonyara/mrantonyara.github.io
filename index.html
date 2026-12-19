@@ -3,93 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#fafaf8">
 <title>Мои проекты</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6fed'/%3E%3Cg fill='%23fff'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' opacity='.55'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--text:#16181d;--muted:#6a7080;--line:#e3e6ec;--accent:#3b6cf6;--chip:#eef1f7}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--text:#eef0f4;--muted:#8d94a5;--line:#262a33;--accent:#6c93ff;--chip:#222632}}
+:root{--bg:#fafaf8;--card:#fff;--soft:#f7f8fa;--hover:#fbfbf9;--text:#172033;--ink:#1d2330;--muted:#626a7a;--line:#ebebe6;--border:#e3e3de;--border-hover:#cfcfc8;--side-bg:#f4f4f1;--side-hover:#ebebe6;--side-on:#e8e8e3;--accent:#2f6fed;--accent-soft:#e9f0ff;--ok:#18804a;--okbg:#e7f6ee;--r:12px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.wrap{max-width:1000px;margin:0 auto}
-h1{font-size:1.6rem;margin:8px 0 14px}
-.search{position:sticky;top:0;z-index:5;padding:8px 0;background:var(--bg)}
-.search input{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);outline:none}
-.search input:focus{border-color:var(--accent)}
-h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.card:active{transform:scale(.98)}
-.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.name{font-weight:600;font-size:1.05rem;word-break:break-word}
-.desc{color:var(--muted);font-size:.9rem;margin-top:4px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tag{font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted)}
-.live{background:var(--accent);color:#fff}
-.src{font-size:.8rem;color:var(--accent);text-decoration:none;white-space:nowrap}
-.empty{color:var(--muted);text-align:center;margin-top:30px;display:none}
-footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:36px}
-@media(max-width:520px){h1{font-size:1.4rem}.grid{grid-template-columns:1fr}}
+html,body{margin:0}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side{background:var(--side-bg);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;padding:4px 12px 22px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav button{all:unset;box-sizing:border-box;cursor:pointer;color:#2b2b28;padding:10px 12px;border-radius:12px;font-size:15px;display:flex;align-items:center;gap:10px}
+.side nav button i{font-size:19px;width:22px;text-align:center}
+.side nav button:hover{background:var(--side-hover)}
+.side nav button.on{background:var(--side-on);font-weight:500}
+.side nav button em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted)}
+.side-bottom{margin-top:auto;padding:6px 12px;color:var(--muted);font-size:13px}
+.side-bottom a{display:flex;align-items:center;gap:8px}
+.side-bottom a:hover{color:var(--text)}
+main{padding:28px 32px 56px;min-width:0;width:100%;max-width:1100px}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:-.2px}
+.page-head p{margin:4px 0 0;color:var(--muted)}
+.search{position:relative;flex:1;max-width:320px;min-width:200px}
+.search i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.search input{width:100%;font:inherit;padding:8px 10px 8px 34px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.section{margin-bottom:22px}
+.sec-title{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin:0 2px 10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:13px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--border-hover);box-shadow:0 2px 10px rgba(23,32,51,.06)}
+.card:active{background:var(--hover)}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.t0{background:#e9f0ff;color:#2f6fed}.t1{background:#e7f6ee;color:#18804a}.t2{background:#fff6dd;color:#865c00}.t3{background:#fdecec;color:#c9302c}.t4{background:#f0eafd;color:#6a45d1}
+.body{min-width:0;flex:1}
+.name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;word-break:break-word}
+.name .lock{color:var(--muted);font-size:14px}
+.desc{color:var(--muted);font-size:13px;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.code{margin-left:auto;font-size:12.5px;color:var(--accent);display:flex;align-items:center;gap:3px}
+.code:hover{text-decoration:underline}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+.bottom-nav{display:none}
+@media(max-width:760px){
+ body{display:block;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .side{display:none}
+ main{padding:max(18px,env(safe-area-inset-top)) 16px 24px}
+ .search{max-width:none;flex-basis:100%}
+ .grid{grid-template-columns:1fr}
+ h1{font-size:20px}
+ .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--side-bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;gap:2px}
+ .bottom-nav button{all:unset;cursor:pointer;flex:1 0 64px;text-align:center;font-size:11px;color:var(--muted);padding:5px 4px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+ .bottom-nav button i{font-size:22px}
+ .bottom-nav button.on{color:var(--accent);background:var(--accent-soft)}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Мои проекты</h1>
-<div class="search"><input id="q" type="search" placeholder="Поиск проекта…" autocomplete="off"></div>
-<div id="list"></div>
-<div class="empty" id="empty">Ничего не найдено</div>
-<footer>github.com/mrantonyara · 🔒 — приватный репозиторий (откроется после входа в GitHub)</footer>
-</div>
+<aside class="side">
+  <div class="brand"><span class="mark"><i class="ti ti-layout-grid"></i></span> Проекты</div>
+  <nav id="nav"></nav>
+  <div class="side-bottom"><a href="https://github.com/mrantonyara" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> GitHub</a></div>
+</aside>
+<main>
+  <div class="page-head">
+    <div><h1 id="title">Все проекты</h1><p id="sub"></p></div>
+    <label class="search"><i class="ti ti-search"></i><input id="q" type="search" placeholder="Поиск проекта" autocomplete="off"></label>
+  </div>
+  <div id="list"></div>
+  <div class="empty" id="empty">Ничего не найдено</div>
+</main>
+<nav class="bottom-nav" id="bnav"></nav>
 <script>
-const U="https://github.com/mrantonyara/", P="https://mrantonyara.github.io/";
-// [repo, title, description, private, live-url, tag]
+const U="https://github.com/mrantonyara/",P="https://mrantonyara.github.io/";
+// [repo, название, описание, приватный, онлайн-адрес, тег, иконка, цвет-плитки]
 const groups=[
-["Кофе и SamBarista",[
- ["SamBarista-Stat","SamBarista Stat","Статистика продаж и аналитика",1,"","Web"],
- ["SamBarista-Telegram-Tracker-Bot","Tracker Bot","Telegram-бот: трекинг продаж и обслуживания",1,"","Python"],
- ["SamBarista-EphorSalesParser","Ephor Sales Parser","Парсер отчётов по продажам",1,"","Python"],
- ["SamBarista_report","SamBarista Report","Отчёт по продажам",0,P+"SamBarista_report/","HTML"],
- ["Sales_Dashboard","Sales Dashboard","Дашборд продаж",0,P+"Sales_Dashboard/","HTML"],
- ["iOSWidgetUniversam","iOS Widget Универсам","Виджет продаж для iOS",0,"","iOS"],
- ["Evgen-iOS-Widget","Evgen iOS Widget","Виджет продаж для iOS",1,"","iOS"],
- ["kesclinic","KES Clinic Widget","Виджет продаж для iOS",0,"","iOS"],
- ["SamBarista_TrackerBot","Tracker Bot (старый)","Первая версия трекера, устарела",1,"","Архив"]]],
-["Финансы и бизнес",[
- ["fincontrol","FinControl","Учёт финансов",1,"","Python"],
- ["NotifyAlert","Notify","Полноэкранные уведомления для сотрудников",1,"","Python"],
- ["Kassa24-Balance","Kassa24 Balance","Бот: баланс Kassa24",1,"","Python"],
- ["Kassa24-ErrorPayments","Kassa24 Error Payments","Бот: обработка ошибочных платежей",1,"","Python"],
- ["JQ-Fit-ERP","Jana Qala Fitness ERP","ERP для фитнес-клуба",1,"","TypeScript"],
- ["fixtime","FixTime","Запись клиентов и учёт финансов",1,"","TypeScript"],
- ["ProfitCalc","ProfitCalc","Калькулятор выгоды при покупке",0,P+"ProfitCalc/","JS"],
- ["vitstroybot","VitStroyBot","Telegram-бот: документы и сметы",1,"","Python"]]],
-["Боты и автоматизация",[
- ["alexdem-lead-telegram-bot","Lead Bot","Telegram-бот для сбора лидов",1,"","Python"],
- ["CarYTLibrary","CarYT Library","Загрузчик видео для магнитолы",1,"","Python"],
- ["OneClickDoor","OneClickDoor","Открытие двери одним нажатием",1,"","Go"],
- ["synology","Synology","Android в Docker на Synology",1,"","Shell"],
- ["mybots","mybots","Проекты без своего репозитория",1,"","Python"]]],
-["Сайты и игры",[
- ["sucreconfectionery","Sucré Confectionery","Сайт кондитерской",0,P+"sucreconfectionery/","HTML"],
- ["sucre-flavours","Sucré Flavours","Страница вкусов",0,P+"sucre-flavours/","HTML"],
- ["GTAVRadio","GTA V Radio","Веб-радио в стиле GTA V",0,P+"GTAVRadio/","JS"]]]
+ {id:"coffee",name:"SamBarista",icon:"coffee",items:[
+  ["SamBarista-Stat","SamBarista Stat","Статистика продаж и аналитика",1,"","Web","chart-bar",0],
+  ["SamBarista-Telegram-Tracker-Bot","Tracker Bot","Telegram-бот: трекинг продаж и обслуживания",1,"","Python","brand-telegram",0],
+  ["SamBarista-EphorSalesParser","Ephor Sales Parser","Парсер отчётов по продажам",1,"","Python","file-analytics",0],
+  ["SamBarista_report","SamBarista Report","Отчёт по продажам",0,P+"SamBarista_report/","HTML","report",2],
+  ["Sales_Dashboard","Sales Dashboard","Дашборд продаж",0,P+"Sales_Dashboard/","HTML","layout-dashboard",2],
+  ["iOSWidgetUniversam","iOS Widget Универсам","Виджеты продаж для iOS",0,"","iOS","device-mobile",2],
+  ["Evgen-iOS-Widget","Evgen iOS Widget","Виджет продаж для iOS",1,"","iOS","device-mobile",2],
+  ["kesclinic","KES Clinic Widget","Виджет продаж для iOS",0,"","iOS","device-mobile",2],
+  ["SamBarista_TrackerBot","Tracker Bot (старый)","Первая версия трекера, устарела",1,"","Архив","archive",3]]},
+ {id:"biz",name:"Бизнес",icon:"briefcase",items:[
+  ["fincontrol","FinControl","Учёт финансов",1,"","Python","wallet",0],
+  ["NotifyAlert","Notify","Полноэкранные уведомления для сотрудников",1,"","Python","bell-ringing",3],
+  ["Kassa24-Balance","Kassa24 Balance","Бот: баланс Kassa24",1,"","Python","credit-card",1],
+  ["Kassa24-ErrorPayments","Kassa24 Error Payments","Бот: обработка ошибочных платежей",1,"","Python","alert-triangle",3],
+  ["JQ-Fit-ERP","Jana Qala Fitness ERP","ERP для фитнес-клуба",1,"","TypeScript","barbell",1],
+  ["fixtime","FixTime","Запись клиентов и учёт финансов",1,"","TypeScript","calendar-time",0],
+  ["ProfitCalc","ProfitCalc","Калькулятор выгоды при покупке",0,P+"ProfitCalc/","JS","calculator",1],
+  ["vitstroybot","VitStroyBot","Telegram-бот: документы и сметы",1,"","Python","building",2]]},
+ {id:"bots",name:"Боты и авто",icon:"robot",items:[
+  ["alexdem-lead-telegram-bot","Lead Bot","Telegram-бот для сбора лидов",1,"","Python","target-arrow",4],
+  ["CarYTLibrary","CarYT Library","Загрузчик видео для магнитолы",1,"","Python","brand-youtube",3],
+  ["OneClickDoor","OneClickDoor","Открытие двери одним нажатием",1,"","Go","door",4],
+  ["synology","Synology","Android в Docker на Synology",1,"","Shell","server",4],
+  ["mybots","mybots","Проекты без своего репозитория",1,"","Python","robot",4]]},
+ {id:"web",name:"Сайты и игры",icon:"world",items:[
+  ["sucreconfectionery","Sucré Confectionery","Сайт кондитерской",0,P+"sucreconfectionery/","HTML","cake",3],
+  ["sucre-flavours","Sucré Flavours","Страница вкусов",0,P+"sucre-flavours/","HTML","candy",3],
+  ["GTAVRadio","GTA V Radio","Веб-радио в стиле GTA V",0,P+"GTAVRadio/","JS","radio",4]]}
 ];
-const list=document.getElementById("list"),empty=document.getElementById("empty");
+const all=groups.flatMap(g=>g.items.map(i=>({r:i[0],t:i[1],d:i[2],pv:i[3],live:i[4],tag:i[5],ic:i[6],c:i[7],g:g.id})));
+const views=[{id:"all",name:"Все",icon:"layout-grid"},{id:"live",name:"Онлайн",icon:"player-play"},...groups.map(g=>({id:g.id,name:g.name,icon:g.icon}))];
+let view="all",q="";
+const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function render(f=""){
- f=f.trim().toLowerCase();let n=0,h="";
- for(const[g,items]of groups){
-  const m=items.filter(i=>(i[0]+i[1]+i[2]+i[5]).toLowerCase().includes(f));
-  if(!m.length)continue;n+=m.length;
-  h+=`<h2>${esc(g)}</h2><div class="grid">`+m.map(([r,t,d,pv,live,tag])=>{
-   const href=live||U+r;
-   return `<a class="card" href="${href}" target="_blank" rel="noopener"><div class="top"><span class="name">${pv?"🔒 ":""}${esc(t)}</span>${live?`<span class="src" data-src="${U+r}">код ↗</span>`:""}</div><div class="desc">${esc(d)}</div><div class="tags">${live?'<span class="tag live">открыть</span>':""}<span class="tag">${esc(tag)}</span></div></a>`}).join("")+`</div>`;
- }
- list.innerHTML=h;empty.style.display=n?"none":"block";
+const cnt=id=>all.filter(p=>id==="all"||(id==="live"?p.live:p.g===id)).length;
+function card(p){
+ const href=p.live||U+p.r;
+ return `<a class="card" href="${href}" target="_blank" rel="noopener"><span class="ic t${p.c}"><i class="ti ti-${p.ic}"></i></span><div class="body"><div class="name">${esc(p.t)}${p.pv?'<i class="ti ti-lock lock" title="Приватный репозиторий"></i>':''}</div><div class="desc">${esc(p.d)}</div><div class="chips">${p.live?'<span class="chip ok">онлайн</span>':''}<span class="chip">${esc(p.tag)}</span>${p.live?`<span class="code" data-src="${U+p.r}"><i class="ti ti-brand-github"></i>код</span>`:'<span class="code"><i class="ti ti-brand-github"></i>репозиторий</span>'}</div></div></a>`;
 }
-list.addEventListener("click",e=>{const s=e.target.closest("[data-src]");if(s){e.preventDefault();window.open(s.dataset.src,"_blank","noopener")}});
-document.getElementById("q").addEventListener("input",e=>render(e.target.value));
-render();
+function render(){
+ const f=q.trim().toLowerCase();
+ const m=all.filter(p=>(view==="all"||(view==="live"?p.live:p.g===view))&&(p.r+p.t+p.d+p.tag).toLowerCase().includes(f));
+ const live=m.filter(p=>p.live),rest=m.filter(p=>!p.live);
+ let h="";
+ if(live.length)h+=`<div class="section"><div class="sec-title"><i class="ti ti-player-play"></i> Можно открыть сразу · ${live.length}</div><div class="grid">${live.map(card).join("")}</div></div>`;
+ if(view==="live"){}
+ else if(view==="all"){
+  for(const g of groups){const r=rest.filter(p=>p.g===g.id);if(r.length)h+=`<div class="section"><div class="sec-title"><i class="ti ti-${g.icon}"></i> ${esc(g.name)} · код · ${r.length}</div><div class="grid">${r.map(card).join("")}</div></div>`}
+ } else if(rest.length)h+=`<div class="section"><div class="sec-title"><i class="ti ti-code"></i> Только код · ${rest.length}</div><div class="grid">${rest.map(card).join("")}</div></div>`;
+ $("list").innerHTML=h;$("empty").style.display=m.length?"none":"block";
+ const v=views.find(x=>x.id===view);$("title").textContent=view==="all"?"Все проекты":v.name;
+ $("sub").textContent=`${m.length} из ${all.length}`;
+}
+function nav(){
+ $("nav").innerHTML=views.map(v=>`<button data-v="${v.id}" class="${v.id===view?"on":""}"><i class="ti ti-${v.icon}"></i> ${esc(v.name)}<em>${cnt(v.id)}</em></button>`).join("");
+ $("bnav").innerHTML=views.map(v=>`<button data-v="${v.id}" class="${v.id===view?"on":""}"><i class="ti ti-${v.icon}"></i><span>${esc(v.name)}</span></button>`).join("");
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-v]");if(b){view=b.dataset.v;nav();render();scrollTo(0,0);return}
+ const s=e.target.closest("[data-src]");if(s){e.preventDefault();e.stopPropagation();window.open(s.dataset.src,"_blank","noopener")}
+},true);
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+nav();render();
 </script>
 </body>
 </html>
